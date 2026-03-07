@@ -4,24 +4,28 @@ import { Badge } from "@/components/ui/badge"
 export default function DashboardPage() {
   const stats = [
     {
+      id: "total-projects",
       title: "총 프로젝트",
       value: "12",
       description: "지난 달 대비 +2",
       trend: "up",
     },
     {
+      id: "active-users",
       title: "활성 사용자",
       value: "573",
       description: "지난 주 대비 +48",
       trend: "up",
     },
     {
+      id: "completion-rate",
       title: "완료율",
       value: "87%",
       description: "지난 달 대비 +5%",
       trend: "up",
     },
     {
+      id: "response-time",
       title: "응답 시간",
       value: "234ms",
       description: "지난 주 대비 -12ms",
@@ -42,7 +46,7 @@ export default function DashboardPage() {
       {/* 통계 카드 */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.title}>
+          <Card key={stat.id}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 {stat.title}
@@ -97,12 +101,12 @@ export default function DashboardPage() {
         <CardContent>
           <div className="space-y-4">
             {[
-              { action: "프로젝트 생성", detail: "새로운 웹사이트 프로젝트", time: "2시간 전" },
-              { action: "설정 변경", detail: "다크모드 활성화", time: "5시간 전" },
-              { action: "컴포넌트 추가", detail: "Button 컴포넌트 스타일 업데이트", time: "1일 전" },
-            ].map((activity, index) => (
+              { id: "activity-1", action: "프로젝트 생성", detail: "새로운 웹사이트 프로젝트", time: "2시간 전" },
+              { id: "activity-2", action: "설정 변경", detail: "다크모드 활성화", time: "5시간 전" },
+              { id: "activity-3", action: "컴포넌트 추가", detail: "Button 컴포넌트 스타일 업데이트", time: "1일 전" },
+            ].map((activity) => (
               <div
-                key={index}
+                key={activity.id}
                 className="flex items-start justify-between border-b pb-4 last:border-0"
               >
                 <div>

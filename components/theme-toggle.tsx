@@ -11,9 +11,21 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { logError } from "@/lib/error-handler"
 
 export function ThemeToggle() {
   const { setTheme } = useTheme()
+
+  // setTheme이 undefined인 경우 에러 처리
+  if (!setTheme) {
+    logError(new Error('setTheme is undefined'), 'ThemeToggle')
+    return (
+      <Button variant="outline" size="icon" disabled>
+        <Sun className="h-[1.2rem] w-[1.2rem]" />
+        <span className="sr-only">테마 전환 불가</span>
+      </Button>
+    )
+  }
 
   return (
     <DropdownMenu>

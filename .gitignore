@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code 설정
+.claude/agents/
+.mcp.json
+.playwright-mcp/
+
+# 스크린샷
+*.png
+!public/**/*.png

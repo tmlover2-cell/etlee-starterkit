@@ -48,3 +48,6 @@ next-env.d.ts
 # 스크린샷
 *.png
 !public/**/*.png
+
+# 명령어 실행 로그 (로컬 개발 환경 전용)
+/log/
